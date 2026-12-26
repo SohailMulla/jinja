@@ -730,12 +730,9 @@ class _CommentFinder:
                 self.tokens[self.offset : offset]
             ):
                 if token_type in ("comment", "linecomment"):
-                    try:
-                        prefix, comment = token_value.split(None, 1)
-                    except ValueError:
-                        continue
-                    if prefix in self.comment_tags:
-                        return [comment.rstrip()]
+                    parts = token_value.split(None, 1)
+                    if parts and parts[0] in self.comment_tags:
+                        return [token_value.strip()]
             return []
         finally:
             self.offset = offset
